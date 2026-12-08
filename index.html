@@ -60,6 +60,29 @@ background:linear-gradient(100deg,rgba(51,214,255,.16),rgba(255,138,61,.16) 45%,
 .pbloc .ic{font-size:26px}.pbloc .num{font-size:30px;color:var(--k);line-height:1.1}
 .pbloc .tt{font-weight:700;font-size:17px}.pbloc .ss{color:var(--mut);font-size:14px}
 .pbloc .go{margin-top:auto;padding-top:8px;font-size:13px;font-weight:700;color:var(--k)}
+.wides{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+@media(max-width:760px){.wides{grid-template-columns:1fr}}
+.wide{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 24px;min-height:98px;color:var(--txt);transition:transform .25s,border-color .25s,box-shadow .25s;opacity:0;animation:pop .5s forwards}
+.wide:before{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:36px;background:var(--k);opacity:.12;transform:rotate(18deg);transition:transform .4s}
+.wide:hover{transform:translateY(-4px);border-color:var(--k);box-shadow:0 14px 40px -18px var(--k)}
+.wide:hover:before{transform:rotate(40deg) scale(1.15)}
+.wide .ic{font-size:30px}.wide b{display:block;font-size:20px;font-weight:800;color:var(--k);text-transform:uppercase;letter-spacing:.5px}
+.wide span.s{color:var(--mut);font-size:14px}.wide .go{margin-left:auto;font-weight:700;color:var(--k);white-space:nowrap}
+.aud-intro{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--k);border-radius:16px;padding:18px 22px;margin:0 0 26px}
+.aud-intro li{margin:0 0 10px;line-height:1.55}.aud-intro li:last-child{margin:0}
+.ctab{width:100%;border-collapse:separate;border-spacing:0 10px}
+.ctab th{text-align:left;color:var(--k);font-size:13px;text-transform:uppercase;letter-spacing:.6px;padding:0 16px}
+.ctab td{background:var(--card);padding:16px;vertical-align:top;line-height:1.55;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ctab td:first-child{border-left:4px solid var(--k);border-radius:14px 0 0 14px;font-weight:700;width:38%}
+.ctab td:last-child{border-right:1px solid var(--line);border-radius:0 14px 14px 0;color:#d7d7e0}
+@media(max-width:700px){.ctab,.ctab tbody,.ctab tr,.ctab td{display:block;width:auto!important}.ctab th{display:none}.ctab td:first-child{border-radius:14px 14px 0 0}.ctab td:last-child{border-left:4px solid var(--k);border-radius:0 0 14px 14px;margin-bottom:12px}}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:0 0 16px;display:flex;gap:16px}
+.qbox .qn{flex:none;width:38px;height:38px;border-radius:12px;background:var(--k);color:#111;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
+.qbox .qt2{font-size:13px;font-weight:800;color:var(--k);text-transform:uppercase;letter-spacing:.6px}
+.qbox .qq{font-size:17px;font-weight:600;line-height:1.5;margin-top:4px}
+.qbox .sub{margin-top:14px;padding:12px 16px;background:var(--card2);border-radius:12px;color:var(--mut);font-size:14px;line-height:1.55}
+.qbox .sub b{color:var(--txt);display:block;margin-bottom:6px}.qbox .sub ul{margin:0;padding-left:18px}.qbox .sub li{margin:0 0 6px}
+.allfiles.after{margin-top:34px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .chip{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 14px;font-size:14px}
 .chip.on{background:var(--k,var(--c2));border-color:var(--k,var(--c2));color:#111;font-weight:700}
@@ -157,10 +180,10 @@ async function dec(url){const r=await fetch(url);if(!r.ok)throw new Error("absen
  return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},KEY,b.slice(12));}
 async function blob(id,suf,mime){const k=id+suf;if(cache.has(k))return cache.get(k);
  const p=dec("m/"+id+"."+suf).then(buf=>URL.createObjectURL(new Blob([buf],{type:mime||"application/octet-stream"})));cache.set(k,p);return p;}
-async function start(key){KEY=key;D=JSON.parse(new TextDecoder().decode(await dec("d.bin?v=5cc20643c1")));
+async function start(key){KEY=key;D=JSON.parse(new TextDecoder().decode(await dec("d.bin?v=3d0a220779")));
  $("#login").remove();$("#app").hidden=false;window.addEventListener("hashchange",route);route();}
 $("#f").addEventListener("submit",async e=>{e.preventDefault();$("#err").textContent="Vérification…";
- try{const k=await derive($("#pw").value);KEY=k;await dec("d.bin?v=5cc20643c1");
+ try{const k=await derive($("#pw").value);KEY=k;await dec("d.bin?v=3d0a220779");
   sessionStorage.setItem("k",btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey("raw",k)))));start(k);}
  catch(x){$("#err").textContent="Mot de passe incorrect.";}});
 (async()=>{const s=sessionStorage.getItem("k");if(!s)return;try{const k=await crypto.subtle.importKey("raw",Uint8Array.from(atob(s),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]);await start(k);}catch(e){sessionStorage.removeItem("k");}})();
@@ -207,15 +230,18 @@ const T=()=>[
  {k:"savait",ic:"⏱️",c:"--c1",n:D.savait.length,t:"Il savait ce qu'il faisait",s:"Les dates où il savait l'argent perdu… et encaissait encore."},
  {k:"post",ic:"📌",c:"--c8",n:D.post.items.length||"",w:"À venir",t:"Après la plainte",s:"Les échanges de 2024-2025.",b:"Pas au dossier pénal"},
 ];
+const W=[{k:"audience",ic:"⚖️",c:"#ff3fb4",t:"Pour l'audience",s:"Ce que je souhaite, et mes craintes sur la défense."},
+ {k:"questions",ic:"❓",c:"#ff2a2a",t:"Mes questions",s:"Pièces, enregistrements, montants."}];
 function home(){const nb=D.fichiers.reduce((a,f)=>a+f.ids.length,0);
  $("#home").hidden=true;
  $("#v").innerHTML=`<div class="hero"><h1>Jugement du 14 décembre 2026</h1><p>Tribunal correctionnel d'Angers · 8 h 45 — cliquez sur une case pour voir les preuves.</p></div>
  <button class="chronobtn" onclick="location.hash='#/chrono'"><span class="ic">📅</span><div><b>La chronologie</b><span>De la rencontre en novembre 2021 au jugement du 14 décembre 2026, en ${D.chrono.length} étapes.</span></div><span class="go">Voir →</span></button>
  <div class="tiles">${T().map((x,i)=>`<button class="tile" style="--k:var(${x.c});animation-delay:${i*60}ms" onclick="location.hash='#/${x.k}'">
  ${x.b?`<span class="badge">${x.b}</span>`:""}<span class="ic">${x.ic}</span>${x.n!==""?`<span class="n" data-n="${x.n}">0</span>`:`<span class="n">${x.w||""}</span>`}<span class="t">${x.t}</span><span class="s">${x.s}</span></button>`).join("")}</div>
- <button class="allfiles" onclick="location.hash='#/fichiers'"><span class="ic">📁</span><div><b>Tous les fichiers</b><span>${nb} pièces : captures, contrats, preuves de versement, vidéos, audio. Tout est consultable et téléchargeable.</span></div></button>`;
+ <div class="wides">${W.map((x,i)=>`<button class="wide" style="--k:${x.c};animation-delay:${480+i*60}ms" onclick="location.hash='#/${x.k}'"><span class="ic">${x.ic}</span><div><b>${x.t}</b><span class="s">${x.s}</span></div><span class="go">Voir →</span></button>`).join("")}</div>
+ <button class="allfiles after" onclick="location.hash='#/fichiers'"><span class="ic">📁</span><div><b>Tous les fichiers</b><span>${nb} pièces : captures, contrats, preuves de versement, vidéos, audio. Tout est consultable et téléchargeable.</span></div></button>`;
  document.querySelectorAll(".n[data-n]").forEach(el=>{const N=+el.dataset.n;let t0=null;const f=ts=>{t0??=ts;const p=Math.min(1,(ts-t0)/700);el.textContent=Math.round(N*p*(2-p));if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);});}
-function head(k){const x=T().find(t=>t.k===k)||(k==="chrono"?{ic:"📅",t:"La chronologie"}:{ic:"📁",t:"Tous les fichiers",c:"--c8"});
+function head(k){const x=T().find(t=>t.k===k)||W.find(t=>t.k===k)||(k==="chrono"?{ic:"📅",t:"La chronologie"}:{ic:"📁",t:"Tous les fichiers",c:"--c8"});
  return `<div class="vh"><span class="ic">${x.ic}</span><h2>${x.t}</h2></div>`;}
 function card(it,k,th){if(it.m)return `<div class="card lie" style="--k:var(${k})"><div class="top">${it.d?`<span class="date">${esc(it.d)}</span>`:""}${it.f==3?'<span class="star">★ décisif</span>':""}${th?`<span class="who">${esc(th)}</span>`:""}${it.qui&&!/^sébastien$/i.test(it.qui)?`<span class="who">· ${esc(it.qui)}</span>`:""}</div>
  <div class="lm"><span class="lab">${k==="--c7"?"Il répond":"Il affirme"}</span>${esc(it.m)}</div><div class="lv"><span class="lab">${k==="--c7"?"En réalité":"La vérité"}</span>${esc(it.v)}</div>
@@ -272,6 +298,9 @@ const V={
   if(tab==1)h+=(P.bilan?`<div class="box" style="border-color:var(--c7)">${esc(P.bilan)}</div>`:"")+(P.rev||[]).map(r=>`<div class="card" style="--k:var(--c7)"><div class="top"><span class="date">${esc(r.d)}</span><span class="who">${esc(r.qui)}</span></div><div style="font-weight:700">${esc(r.m)}</div>${r.n?`<div class="why">${esc(r.n)}</div>`:""}${thumbs(r.i)}</div>`).join("");
   if(tab==2)h+=P.items.length?P.items.map(i=>card(i,"--c8")).join(""):`<p class="muted">Captures en cours d'ajout.</p>`;
   return h;},
+ audience(){const A=D.aud||{};return head("audience")+`<div style="--k:#ff3fb4"><h3 class="grp" style="color:#ff3fb4">Ce que je souhaite pour l'audience</h3><div class="aud-intro"><ul>${(A.intro||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+  <h3 class="grp" style="color:#ff3fb4">Mes craintes sur la défense</h3><table class="ctab"><tr><th>Ce qu'il pourrait dire…</th><th>Les faits</th></tr>${(A.craintes||[]).map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table></div>`;},
+ questions(){const A=D.aud||{};return head("questions")+`<div style="--k:#ff2a2a">${(A.questions||[]).map((q,i)=>`<div class="qbox"><span class="qn">${i+1}</span><div><div class="qt2">${esc(q.t)}</div><div class="qq">${esc(q.q)}</div>${q.sous?`<div class="sub"><b>${esc(q.sous_titre||"")}</b>${q.sous.length>1?`<ul>${q.sous.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:esc(q.sous[0])}</div>`:""}</div></div>`).join("")}</div>`;},
  fichiers(){const sub=decodeURIComponent((location.hash.split("/")[2]||""));
   if(sub!==""){const f=D.fichiers[+sub];return `<div class="vh"><span class="ic">📁</span><h2>${esc(f.nom)}</h2></div><p class="lead">${esc(f.part)} · ${f.ids.length} fichiers · <a href="#/fichiers">← tous les dossiers</a></p>${thumbs(f.ids,true)}`;}
   const parts=[...new Set(D.fichiers.map(f=>f.part))];
