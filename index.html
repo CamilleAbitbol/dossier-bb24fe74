@@ -149,10 +149,10 @@ async function dec(url){const r=await fetch(url);if(!r.ok)throw new Error("absen
  return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},KEY,b.slice(12));}
 async function blob(id,suf,mime){const k=id+suf;if(cache.has(k))return cache.get(k);
  const p=dec("m/"+id+"."+suf).then(buf=>URL.createObjectURL(new Blob([buf],{type:mime||"application/octet-stream"})));cache.set(k,p);return p;}
-async function start(key){KEY=key;D=JSON.parse(new TextDecoder().decode(await dec("d.bin?v=5cc20643c1")));
+async function start(key){KEY=key;D=JSON.parse(new TextDecoder().decode(await dec("d.bin?v=426cab68c6")));
  $("#login").remove();$("#app").hidden=false;window.addEventListener("hashchange",route);route();}
 $("#f").addEventListener("submit",async e=>{e.preventDefault();$("#err").textContent="Vérification…";
- try{const k=await derive($("#pw").value);KEY=k;await dec("d.bin?v=5cc20643c1");
+ try{const k=await derive($("#pw").value);KEY=k;await dec("d.bin?v=426cab68c6");
   sessionStorage.setItem("k",btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey("raw",k)))));start(k);}
  catch(x){$("#err").textContent="Mot de passe incorrect.";}});
 (async()=>{const s=sessionStorage.getItem("k");if(!s)return;try{const k=await crypto.subtle.importKey("raw",Uint8Array.from(atob(s),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]);await start(k);}catch(e){sessionStorage.removeItem("k");}})();
@@ -192,8 +192,8 @@ document.addEventListener("keydown",e=>{if(!$("#lb").classList.contains("on"))re
 const T=()=>[
  {k:"paiements",ic:"💸",c:"--c2",n:D.paiements.items.length,t:"Paiements",s:"Chaque versement : preuve, confirmation, contrat."},
  {k:"mensonges",ic:"🎭",c:"--c3",n:D.mensonges.reduce((a,t)=>a+t.items.length,0),t:"Mensonges",s:"Chacun avec sa capture d'écran."},
- {k:"fraude",ic:"🧾",c:"--c4",n:"",w:"FAUX",t:"Fraude",s:"Un faux contrat bancaire et des faux comptes, jusqu'à sa fausse mort."},
  {k:"refus",ic:"🔒",c:"--c5",n:D.refus.items.length,t:"Il refuse de montrer ses comptes",s:"Aucune preuve qu'il a perdu l'argent."},
+ {k:"fraude",ic:"🧾",c:"--c4",n:"",w:"FAUX",t:"Fraude",s:"Un faux contrat bancaire et des faux comptes, jusqu'à sa fausse mort."},
  {k:"depenses",ic:"🏝️",c:"--c6",n:D.depenses.items.length,t:"Ses dépenses",s:"Voyage, voiture, sorties… pendant qu'il encaissait."},
  {k:"main",ic:"🤝",c:"--c7",n:D.main.items.length,t:"La main tendue",s:"« S'il y a un souci, dis-le-moi. » Réponse : tout va bien."},
  {k:"savait",ic:"⏱️",c:"--c1",n:D.savait.length,t:"Il savait ce qu'il faisait",s:"Les dates où il savait l'argent perdu… et encaissait encore."},
