@@ -83,8 +83,8 @@ background:linear-gradient(100deg,rgba(51,214,255,.16),rgba(255,138,61,.16) 45%,
 .qbox .sub{margin-top:14px;padding:12px 16px;background:var(--card2);border-radius:12px;color:var(--mut);font-size:14px;line-height:1.55}
 .qbox .sub b{color:var(--txt);display:block;margin-bottom:6px}.qbox .sub ul{margin:0;padding-left:18px}.qbox .sub li{margin:0 0 6px}
 .allfiles.after{margin-top:34px}
-.totl{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 34px;margin:0 0 18px;padding:16px 22px;border-radius:16px;background:color-mix(in srgb,var(--k) 12%,var(--card));border:1px solid var(--k)}
-.totl span{font-size:22px;font-weight:700}.totl b{color:var(--k);font-size:26px}.totl small{flex-basis:100%;color:var(--mut);font-size:13px}
+.totl{display:flex;flex-wrap:wrap;gap:6px 40px;margin:4px 0 20px;font-size:22px;font-weight:800}
+.totl b{color:var(--k)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .chip{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 14px;font-size:14px}
 .chip.on{background:var(--k,var(--c2));border-color:var(--k,var(--c2));color:#111;font-weight:700}
@@ -182,10 +182,10 @@ async function dec(url){const r=await fetch(url);if(!r.ok)throw new Error("absen
  return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},KEY,b.slice(12));}
 async function blob(id,suf,mime){const k=id+suf;if(cache.has(k))return cache.get(k);
  const p=dec("m/"+id+"."+suf).then(buf=>URL.createObjectURL(new Blob([buf],{type:mime||"application/octet-stream"})));cache.set(k,p);return p;}
-async function start(key){KEY=key;D=JSON.parse(new TextDecoder().decode(await dec("d.bin?v=c272a39bea")));
+async function start(key){KEY=key;D=JSON.parse(new TextDecoder().decode(await dec("d.bin?v=79d56ec785")));
  $("#login").remove();$("#app").hidden=false;window.addEventListener("hashchange",route);route();}
 $("#f").addEventListener("submit",async e=>{e.preventDefault();$("#err").textContent="Vérification…";
- try{const k=await derive($("#pw").value);KEY=k;await dec("d.bin?v=c272a39bea");
+ try{const k=await derive($("#pw").value);KEY=k;await dec("d.bin?v=79d56ec785");
   sessionStorage.setItem("k",btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey("raw",k)))));start(k);}
  catch(x){$("#err").textContent="Mot de passe incorrect.";}});
 (async()=>{const s=sessionStorage.getItem("k");if(!s)return;try{const k=await crypto.subtle.importKey("raw",Uint8Array.from(atob(s),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]);await start(k);}catch(e){sessionStorage.removeItem("k");}})();
@@ -297,7 +297,7 @@ const V={
   (P.arret?`<div class="card" style="--k:var(--c3)"><div class="top"><span class="date">${esc(P.arret.date)}</span><span class="star">★ décisif</span></div><div class="lm"><span class="lab">Il arrête</span>${esc(P.arret.citation)}</div>${P.arret.contexte?`<div class="why">${esc(P.arret.contexte)}</div>`:""}</div>`:"")+
   `<div class="pblocs">${T.map((t,i)=>`<button class="pbloc ${tab==i?"on":""}" style="--k:var(${t[2]})" onclick="window._pt=(window._pt===${i}?-1:${i});route()"><span class="ic">${t[0]}</span><b class="num">${esc(t[3])}</b><span class="tt">${esc(t[1])}</span><span class="ss">${esc(t[4])}</span><span class="go">${tab==i?"Fermer ▲":"Voir le détail ▼"}</span></button>`).join("")}</div>`;
   const Tt=P.tot||{};
-  if(tab==0)h+=(Tt.jaune?`<div class="totl" style="--k:var(--c6)"><span>Montant total remboursé : <b>${esc(Tt.jaune)}</b></span>${Tt.jaune_note?`<small>${esc(Tt.jaune_note)}</small>`:""}</div>`:"")+(P.remb||[]).map(r=>`<div class="card" style="--k:var(--c6)"><div class="top"><span class="date">${esc(r.d)}</span></div><div style="font-weight:700">${esc(r.m)}</div><div class="why">${esc(r.a)}</div>${thumbs(r.i)}</div>`).join("");
+  if(tab==0)h+=(Tt.jaune?`<div class="totl" style="--k:var(--c6)"><span>Montant total remboursé : <b>${esc(Tt.jaune)}</b></span></div>`:"")+(P.remb||[]).map(r=>`<div class="card" style="--k:var(--c6)"><div class="top"><span class="date">${esc(r.d)}</span></div><div style="font-weight:700">${esc(r.m)}</div><div class="why">${esc(r.a)}</div>${thumbs(r.i)}</div>`).join("");
   if(tab==1)h+=(Tt.vert?`<div class="totl" style="--k:var(--c7)"><span>Montant total remboursé : <b>${esc(Tt.vert)}</b></span><span>Montant gardé : <b>${esc(Tt.garde||"")}</b></span></div>`:"")+(P.bilan?`<div class="box" style="border-color:var(--c7)">${esc(P.bilan)}</div>`:"")+(P.rev||[]).map(r=>`<div class="card" style="--k:var(--c7)"><div class="top"><span class="date">${esc(r.d)}</span><span class="who">${esc(r.qui)}</span></div><div style="font-weight:700">${esc(r.m)}</div>${r.n?`<div class="why">${esc(r.n)}</div>`:""}${thumbs(r.i)}</div>`).join("");
   if(tab==2)h+=P.items.length?P.items.map(i=>card(i,"--c8")).join(""):`<p class="muted">Captures en cours d'ajout.</p>`;
   return h;},
