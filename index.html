@@ -149,10 +149,10 @@ async function dec(url){const r=await fetch(url);if(!r.ok)throw new Error("absen
  return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},KEY,b.slice(12));}
 async function blob(id,suf,mime){const k=id+suf;if(cache.has(k))return cache.get(k);
  const p=dec("m/"+id+"."+suf).then(buf=>URL.createObjectURL(new Blob([buf],{type:mime||"application/octet-stream"})));cache.set(k,p);return p;}
-async function start(key){KEY=key;D=JSON.parse(new TextDecoder().decode(await dec("d.bin?v=8bb9f95f6c")));
+async function start(key){KEY=key;D=JSON.parse(new TextDecoder().decode(await dec("d.bin?v=79be2f46bd")));
  $("#login").remove();$("#app").hidden=false;window.addEventListener("hashchange",route);route();}
 $("#f").addEventListener("submit",async e=>{e.preventDefault();$("#err").textContent="Vérification…";
- try{const k=await derive($("#pw").value);KEY=k;await dec("d.bin?v=8bb9f95f6c");
+ try{const k=await derive($("#pw").value);KEY=k;await dec("d.bin?v=79be2f46bd");
   sessionStorage.setItem("k",btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey("raw",k)))));start(k);}
  catch(x){$("#err").textContent="Mot de passe incorrect.";}});
 (async()=>{const s=sessionStorage.getItem("k");if(!s)return;try{const k=await crypto.subtle.importKey("raw",Uint8Array.from(atob(s),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]);await start(k);}catch(e){sessionStorage.removeItem("k");}})();
@@ -256,6 +256,7 @@ const V={
   (P.resume?`<p class="lead" style="color:#d7d7e0">${esc(P.resume)}</p>`:"")+
   (P.arret?`<div class="card" style="--k:var(--c3)"><div class="top"><span class="date">${esc(P.arret.date)}</span><span class="star">★ décisif</span></div><div class="lm"><span class="lab">Il arrête</span>${esc(P.arret.citation)}</div>${P.arret.contexte?`<div class="why">${esc(P.arret.contexte)}</div>`:""}</div>`:"")+
   (P.remb&&P.remb.length?`<h3 class="grp" style="color:var(--c6)">💶 Ce qu'il a versé après la plainte</h3>`+P.remb.map(r=>`<div class="card" style="--k:var(--c6)"><div class="top"><span class="date">${esc(r.d)}</span></div><div style="font-weight:700">${esc(r.m)}</div><div class="why">${esc(r.a)}</div>${thumbs(r.i)}</div>`).join(""):"")+
+  (P.rev&&P.rev.length?`<h3 class="grp" style="color:var(--c7)">↪️ Ce que Camille a reversé à ses clients</h3>`+(P.bilan?`<div class="box" style="border-color:var(--c7)">${esc(P.bilan)}</div>`:"")+P.rev.map(r=>`<div class="card" style="--k:var(--c7)"><div class="top"><span class="date">${esc(r.d)}</span><span class="who">${esc(r.qui)}</span></div><div style="font-weight:700">${esc(r.m)}</div>${r.n?`<div class="why">${esc(r.n)}</div>`:""}${thumbs(r.i)}</div>`).join(""):"")+
   (P.items.length?`<h3 class="grp" style="color:var(--c8)">🗣 Ses mensonges et promesses après la plainte</h3>`+P.items.map(i=>card(i,"--c8")).join(""):`<p class="muted">Captures en cours d'ajout.</p>`);},
  fichiers(){const sub=decodeURIComponent((location.hash.split("/")[2]||""));
   if(sub!==""){const f=D.fichiers[+sub];return `<div class="vh"><span class="ic">📁</span><h2>${esc(f.nom)}</h2></div><p class="lead">${esc(f.part)} · ${f.ids.length} fichiers · <a href="#/fichiers">← tous les dossiers</a></p>${thumbs(f.ids,true)}`;}
