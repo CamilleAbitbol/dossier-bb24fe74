@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Dossier confidentiel</title>
+<style>
+:root{--bg:#0b0b0f;--card:#15151c;--card2:#1c1c25;--line:#2a2a36;--txt:#f1f1f4;--mut:#9a9aab;
+--c1:#ff8a3d;--c2:#c6f432;--c3:#ff5a4e;--c4:#9b7bff;--c5:#33d6ff;--c6:#ffd23f;--c7:#3ddc97;--c8:#e8e8ee}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit}button{font:inherit;cursor:pointer}
+/* connexion */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.lg{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px 30px;width:100%;max-width:380px;text-align:center}
+.lg h1{margin:0 0 6px;font-size:24px}.lg p{color:var(--mut);margin:0 0 22px;font-size:14px}
+.lg input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#0f0f14;color:var(--txt);font-size:17px;outline:none}
+.lg input:focus{border-color:var(--c2)}
+.lg button{margin-top:12px;width:100%;padding:14px;border:0;border-radius:12px;background:var(--c2);color:#111;font-weight:700;font-size:17px}
+.err{color:var(--c3);font-size:14px;min-height:20px;margin-top:10px}
+/* entête */
+header{position:sticky;top:0;z-index:20;background:rgba(11,11,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.hd b{font-size:15px;letter-spacing:.3px}.hd .sp{flex:1}
+.back{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 15px;font-size:14px}
+main{max-width:1180px;margin:0 auto;padding:26px 20px 90px}
+/* accueil */
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:10px 0 10px;letter-spacing:-1px}
+.hero h1 span{background:linear-gradient(90deg,var(--c1),var(--c3),var(--c4));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);margin:0 0 28px;font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.tile{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px 20px;min-height:196px;
+color:var(--txt);display:flex;flex-direction:column;gap:6px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;
+opacity:0;animation:pop .5s forwards}
+.tile:before{content:"";position:absolute;inset:auto -40px -60px auto;width:170px;height:170px;border-radius:40px;background:var(--k);opacity:.13;transform:rotate(18deg);transition:transform .4s}
+.tile:hover{transform:translateY(-5px) rotate(-.4deg);border-color:var(--k);box-shadow:0 14px 40px -18px var(--k)}
+.tile:hover:before{transform:rotate(40deg) scale(1.15)}
+.tile .ic{font-size:30px}.tile .n{font-size:40px;font-weight:800;color:var(--k);line-height:1;margin-top:6px}
+.tile .t{font-size:19px;font-weight:700}.tile .s{color:var(--mut);font-size:14px}
+.tile .badge{position:absolute;top:16px;right:16px;background:var(--k);color:#111;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.allfiles{margin-top:18px;width:100%;display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,#1b1b24,#15151c);border:1px dashed #4a4a5c;border-radius:22px;padding:22px;color:var(--txt);text-align:left;transition:border-color .2s}
+.allfiles:hover{border-color:var(--c2)}.allfiles .ic{font-size:34px}.allfiles b{font-size:19px;display:block}.allfiles span{color:var(--mut);font-size:14px}
+/* vues */
+.vh{display:flex;align-items:center;gap:14px;margin:4px 0 6px}.vh .ic{font-size:34px}
+.vh h2{margin:0;font-size:clamp(24px,3.4vw,34px);letter-spacing:-.5px}
+.lead{color:var(--mut);margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 14px;font-size:14px}
+.chip.on{background:var(--k,var(--c2));border-color:var(--k,var(--c2));color:#111;font-weight:700}
+.chip small{opacity:.7;margin-left:4px}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--k);border-radius:16px;padding:16px 18px;margin:0 0 12px;animation:pop .35s forwards;opacity:0}
+.card .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.date{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:2px 9px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.who{color:var(--mut);font-size:13px}.star{color:var(--c6);font-size:13px}
+.qt{font-size:17px;margin:4px 0}.qt:before{content:"« "}.qt:after{content:" »"}
+.why{color:#c9c9d4;margin:4px 0}.why:before{content:"→ ";color:var(--k)}
+.muted{color:var(--mut);font-size:14px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.th{width:74px;height:120px;border-radius:9px;border:1px solid var(--line);background:#101016 center/cover no-repeat;cursor:zoom-in;position:relative;transition:transform .15s,border-color .15s;padding:0}
+.th:hover{transform:scale(1.05);border-color:var(--k,var(--c2))}
+.th.doc{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;color:var(--txt);width:110px;text-align:center}
+.th.doc span{font-size:10.5px;color:var(--mut);padding:0 6px;word-break:break-all;line-height:1.25;margin-top:4px}
+.th.vid:after{content:"▶";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;text-shadow:0 2px 8px #000}
+.grid .th{width:120px;height:200px}
+.box{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 16px}
+.box b.k{color:var(--k)}
+/* paiements */
+.pay{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 10px;overflow:hidden;animation:pop .35s forwards;opacity:0}
+.pay>button{all:unset;cursor:pointer;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;width:100%;padding:14px 18px;box-sizing:border-box}
+.pay .amt{font-size:20px;font-weight:800;color:var(--c2)}.pay .eur{color:var(--mut)}
+.pay .pills{margin-left:auto;display:flex;gap:6px}
+.pill{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.pill.ok{border-color:var(--c2);color:var(--c2)}
+.pay .body{display:none;padding:0 18px 18px}.pay.open .body{display:block}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.three h4{margin:6px 0;color:var(--c2);font-size:14px;text-transform:uppercase;letter-spacing:.5px}
+.tot{font-size:18px;margin:0 0 16px}.tot b{color:var(--c2)}
+/* timeline */
+.tl{position:relative;padding-left:26px}.tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--c1),var(--c3))}
+.tl .card{border-left-width:1px;position:relative}.tl .card:before{content:"";position:absolute;left:-25px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--k);box-shadow:0 0 0 4px var(--bg)}
+.tl .date{font-size:15px;color:var(--k)}
+/* tableau écriture */
+.tic{margin:0 0 14px}.tic h4{margin:0 0 8px;font-size:17px}.tic .r{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--card2);color:var(--mut);margin-left:6px;font-weight:600}
+.tic .r.rare{background:var(--c4);color:#111}
+.exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.ex{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.ex.seb{border-color:var(--c4)}
+.ex b{font-size:13px}.ex .qt{font-size:14.5px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+/* dossiers */
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:24px}
+.folder{all:unset;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:12px;align-items:center;transition:border-color .2s,transform .2s}
+.folder:hover{border-color:var(--c8);transform:translateY(-2px)}.folder .ic{font-size:26px}.folder small{display:block;color:var(--mut)}
+h3.part{margin:10px 0 12px;font-size:15px;text-transform:uppercase;letter-spacing:1px;color:var(--mut)}
+/* visionneuse */
+#lb{position:fixed;inset:0;z-index:50;background:rgba(5,5,8,.96);display:none;flex-direction:column}
+#lb.on{display:flex}
+#lb .bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+#lb .bar .cap{flex:1;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lb .bar button,#lb .bar a{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 14px;font-size:14px;text-decoration:none}
+#lb .bar a.dl{background:var(--c2);color:#111;border-color:var(--c2);font-weight:700}
+#lb .stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;padding:10px;position:relative}
+#lb .stage img{max-height:100%;max-width:100%;object-fit:contain;border-radius:6px;background:#fff}
+#lb .stage video,#lb .stage audio{max-height:100%;max-width:100%}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(30,30,40,.8);border:1px solid var(--line);color:#fff;width:46px;height:46px;border-radius:50%;font-size:22px}
+#lb .prev{left:14px}#lb .next{right:14px}
+.load{color:var(--mut)}
+@media (max-width:600px){.tile{min-height:160px}.th{width:62px;height:100px}}
+</style></head><body>
+
+<div id="login"><form class="lg" id="f">
+<div style="font-size:40px">🔐</div><h1>Dossier confidentiel</h1><p>Entrez le mot de passe qui vous a été transmis.</p>
+<input id="pw" type="password" autocomplete="current-password" placeholder="Mot de passe" autofocus>
+<button type="submit">Entrer</button><div class="err" id="err"></div></form></div>
+
+<div id="app" hidden>
+<header><div class="hd"><button class="back" id="home" hidden>← Accueil</button><b>Affaire Sébastien Davy</b><span class="sp"></span><span class="muted" style="font-size:13px">Audience · 14 déc. 2026 · 8 h 45 · Angers</span></div></header>
+<main id="v"></main>
+</div>
+
+<div id="lb"><div class="bar"><button id="lbx">✕ Fermer</button><span class="cap" id="lbcap"></span><a class="dl" id="lbdl" href="#">⬇ Télécharger</a></div>
+<div class="stage" id="lbs"></div></div>
+
+<script>
+const SEL=Uint8Array.from(atob("/k7hBL/XGq9E+RLgU9Jhag=="),c=>c.charCodeAt(0)),ITER=600000;
+let KEY=null,D=null;const cache=new Map();
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function derive(pw){const b=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey({name:"PBKDF2",salt:SEL,iterations:ITER,hash:"SHA-256"},b,{name:"AES-GCM",length:256},true,["decrypt"]);}
+async function dec(url){const r=await fetch(url);if(!r.ok)throw new Error("absent");const b=new Uint8Array(await r.arrayBuffer());
+ return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},KEY,b.slice(12));}
+async function blob(id,suf,mime){const k=id+suf;if(cache.has(k))return cache.get(k);
+ const p=dec("m/"+id+"."+suf).then(buf=>URL.createObjectURL(new Blob([buf],{type:mime||"application/octet-stream"})));cache.set(k,p);return p;}
+async function start(key){KEY=key;D=JSON.parse(new TextDecoder().decode(await dec("d.bin")));
+ $("#login").remove();$("#app").hidden=false;window.addEventListener("hashchange",route);route();}
+$("#f").addEventListener("submit",async e=>{e.preventDefault();$("#err").textContent="Vérification…";
+ try{const k=await derive($("#pw").value);KEY=k;await dec("d.bin");
+  sessionStorage.setItem("k",btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey("raw",k)))));start(k);}
+ catch(x){$("#err").textContent="Mot de passe incorrect.";}});
+(async()=>{const s=sessionStorage.getItem("k");if(!s)return;try{const k=await crypto.subtle.importKey("raw",Uint8Array.from(atob(s),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]);await start(k);}catch(e){sessionStorage.removeItem("k");}})();
+
+/* --------- vignettes : chargement à l'affichage --------- */
+const io=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+ try{e.target.style.backgroundImage=`url(${await blob(e.target.dataset.id,"t","image/jpeg")})`;}catch(x){}}),{rootMargin:"300px"});
+function thumbs(ids,grid){if(!ids||!ids.length)return"";const g="g"+Math.random().toString(36).slice(2);
+ return `<div class="thumbs ${grid?"grid":""}" data-g="${g}">`+ids.map((id,i)=>{const m=D.meta[id]||{};
+  if(m.t==="img")return `<button class="th" data-id="${id}" data-i="${i}" title="${esc(m.n)}"></button>`;
+  const ic={pdf:"📄",video:"🎬",audio:"🎧"}[m.t]||"📎";
+  return `<button class="th doc ${m.t==="video"?"":""}" data-id="${id}" data-i="${i}">${ic}<span>${esc(m.n)}</span></button>`;}).join("")+`</div>`;}
+function hydrate(root){root.querySelectorAll(".th[data-id]").forEach(t=>{if(D.meta[t.dataset.id]?.t==="img")io.observe(t);});}
+
+/* --------- visionneuse --------- */
+let LB={ids:[],i:0};
+document.addEventListener("click",e=>{const t=e.target.closest(".th[data-id]");if(!t)return;
+ const ids=[...t.parentElement.querySelectorAll(".th[data-id]")].map(x=>x.dataset.id);open(ids,+t.dataset.i);});
+async function open(ids,i){LB={ids,i};$("#lb").classList.add("on");show();}
+async function show(){const id=LB.ids[LB.i],m=D.meta[id]||{},st=$("#lbs");
+ $("#lbcap").textContent=(m.d?m.d+" / ":"")+m.n+(LB.ids.length>1?`   (${LB.i+1}/${LB.ids.length})`:"");
+ st.innerHTML='<span class="load">Déchiffrement…</span>';
+ const mime={img:"image/jpeg",pdf:"application/pdf",video:m.mime,audio:m.mime}[m.t];
+ try{const u=await blob(id,"f",mime);if(LB.ids[LB.i]!==id)return;
+  const dl=$("#lbdl");dl.href=u;dl.download=m.t==="img"?m.n.replace(/\.(png|jpe?g)$/i,"")+".jpg":m.t==="video"?m.n.replace(/\.mov$/i,".mp4"):m.n;
+  st.innerHTML=m.t==="img"?`<img src="${u}">`:m.t==="video"?`<video src="${u}" controls autoplay playsinline></video>`:m.t==="audio"?`<audio src="${u}" controls autoplay></audio>`:
+   `<div style="text-align:center"><div style="font-size:60px">📄</div><p>${esc(m.n)}</p><a class="back" href="${u}" target="_blank">Ouvrir le PDF</a></div>`;
+ }catch(x){st.innerHTML='<span class="load">Fichier indisponible.</span>';}
+ st.insertAdjacentHTML("beforeend",LB.ids.length>1?'<button class="nav prev">‹</button><button class="nav next">›</button>':"");}
+$("#lbs").addEventListener("click",e=>{if(e.target.closest(".prev"))step(-1);else if(e.target.closest(".next"))step(1);});
+function step(d){LB.i=(LB.i+d+LB.ids.length)%LB.ids.length;show();}
+function close(){$("#lb").classList.remove("on");$("#lbs").innerHTML="";}
+$("#lbx").onclick=close;
+document.addEventListener("keydown",e=>{if(!$("#lb").classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);});
+
+/* --------- rendu --------- */
+const T=()=>[
+ {k:"savait",ic:"⏱️",c:"--c1",n:D.savait.length,t:"Il savait",s:"L'argent était perdu. Il a continué à encaisser."},
+ {k:"paiements",ic:"💸",c:"--c2",n:D.paiements.items.length,t:"Paiements",s:"Chaque versement : preuve, confirmation, contrat."},
+ {k:"mensonges",ic:"🎭",c:"--c3",n:D.mensonges.reduce((a,t)=>a+t.items.length,0),t:"Mensonges",s:"Chacun avec sa capture d'écran."},
+ {k:"fraude",ic:"🧾",c:"--c4",n:"",t:"Fraude",s:"Un faux contrat bancaire et des faux comptes, jusqu'à sa fausse mort."},
+ {k:"refus",ic:"🔒",c:"--c5",n:D.refus.items.length,t:"Il refuse de montrer ses comptes",s:"Aucune preuve qu'il a perdu l'argent."},
+ {k:"depenses",ic:"🏝️",c:"--c6",n:D.depenses.items.length,t:"Ses dépenses",s:"Voyage, voiture, sorties… pendant qu'il encaissait."},
+ {k:"main",ic:"🤝",c:"--c7",n:D.main.items.length,t:"La main tendue",s:"« S'il y a un souci, dis-le-moi. » Réponse : tout va bien."},
+ {k:"post",ic:"📌",c:"--c8",n:D.post.items.length||"",t:"Après la plainte",s:"Les échanges de 2024-2025.",b:"Pas au dossier pénal"},
+];
+function home(){const nb=D.fichiers.reduce((a,f)=>a+f.ids.length,0);
+ $("#home").hidden=true;
+ $("#v").innerHTML=`<div class="hero"><h1>Il savait.<br><span>Il a continué.</span></h1><p>Les preuves, une par une. Cliquez sur une case.</p></div>
+ <div class="tiles">${T().map((x,i)=>`<button class="tile" style="--k:var(${x.c});animation-delay:${i*60}ms" onclick="location.hash='#/${x.k}'">
+ ${x.b?`<span class="badge">${x.b}</span>`:""}<span class="ic">${x.ic}</span>${x.n!==""?`<span class="n" data-n="${x.n}">0</span>`:`<span class="n">⚠</span>`}<span class="t">${x.t}</span><span class="s">${x.s}</span></button>`).join("")}</div>
+ <button class="allfiles" onclick="location.hash='#/fichiers'"><span class="ic">📁</span><div><b>Tous les fichiers</b><span>${nb} pièces : captures, contrats, preuves de versement, vidéos, audio. Tout est consultable et téléchargeable.</span></div></button>`;
+ document.querySelectorAll(".n[data-n]").forEach(el=>{const N=+el.dataset.n;let t0=null;const f=ts=>{t0??=ts;const p=Math.min(1,(ts-t0)/700);el.textContent=Math.round(N*p*(2-p));if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);});}
+function head(k){const x=T().find(t=>t.k===k)||{ic:"📁",t:"Tous les fichiers",c:"--c8"};
+ return `<div class="vh"><span class="ic">${x.ic}</span><h2>${x.t}</h2></div>`;}
+function card(it,k){return `<div class="card" style="--k:var(${k})"><div class="top">${it.d?`<span class="date">${esc(it.d)}</span>`:""}${it.f==3?'<span class="star">★ décisif</span>':""}${it.qui?`<span class="who">${esc(it.qui)}</span>`:""}</div>
+ ${it.q?`<div class="qt">${esc(it.q)}</div>`:""}${it.t?`<div>${esc(it.t)}</div>`:""}${it.p?`<div class="why">${esc(it.p)}</div>`:""}${thumbs(it.i)}</div>`;}
+
+const V={
+ savait(){return head("savait")+`<p class="lead">Ce qu'il dira : « J'ai perdu l'argent et j'ai voulu me refaire. » Ce que montrent les dates :</p><div class="tl">`+
+  D.savait.map(x=>card({d:x.d,t:x.t,i:x.i},"--c1")).join("")+`</div>`;},
+ paiements(){const P=D.paiements;return head("paiements")+`<p class="tot">Total documenté : <b>${esc(P.total)}</b> ${P.total_eur?"· "+esc(P.total_eur):""}</p>`+
+  P.items.map((v,i)=>`<div class="pay" style="animation-delay:${i*25}ms"><button onclick="this.parentElement.classList.toggle('open')"><span class="date">${esc(v.d)}</span><span class="amt">${esc(v.m)}</span>${v.e?`<span class="eur">${esc(v.e)}</span>`:""}<span class="muted">${esc(v.pour)}</span>
+  <span class="pills"><span class="pill ${v.preuve.length?"ok":""}">preuve</span><span class="pill ${v.conf?"ok":""}">confirmation</span><span class="pill ${v.contrats.length?"ok":""}">contrat</span></span></button>
+  <div class="body"><p class="muted">${esc(v.moyen)}</p><div class="three"><div><h4>1 · Preuve</h4>${v.preuve.length?thumbs(v.preuve):'<p class="muted">—</p>'}</div>
+  <div><h4>2 · Il confirme</h4>${v.conf?`<div class="qt">${esc(v.conf.q)}</div><p class="muted">${esc(v.conf.d||"")} ${esc(v.conf.h||"")}</p>${thumbs(v.conf.i)}`:'<p class="muted">—</p>'}</div>
+  <div><h4>3 · Contrat</h4>${v.contrats.length?v.contrats.map(c=>`<p><b>${esc(c.p)}</b> · ${esc(c.m)} le ${esc(c.d)}<br><span class="muted">promis : ${esc(c.promis)}</span></p>${thumbs(c.i)}`).join(""):'<p class="muted">—</p>'}</div></div>
+  ${v.note?`<p class="muted" style="margin-top:10px">${esc(v.note)}</p>`:""}</div></div>`).join("")+
+  P.remarques.map(r=>`<div class="box muted">${esc(r)}</div>`).join("");},
+ mensonges(sel){const th=D.mensonges;let cur=window._mt??-1,fort=window._mf??true;
+  const all=cur<0?th.flatMap(t=>t.items):th[cur].items;let list=fort?all.filter(i=>i.f==3):all;if(!list.length)list=all;
+  return head("mensonges")+`<div class="chips" style="--k:var(--c3)"><button class="chip ${fort?"on":""}" onclick="_mf=!${fort};route()">★ Les plus forts</button><button class="chip ${!fort?"on":""}" onclick="_mf=false;route()">Tout voir</button></div>
+  <div class="chips" style="--k:var(--c3)"><button class="chip ${cur<0?"on":""}" onclick="_mt=-1;route()">Tous les thèmes</button>${th.map((t,i)=>`<button class="chip ${cur==i?"on":""}" onclick="_mt=${i};route()">${esc(t.titre)}<small>${t.items.length}</small></button>`).join("")}</div>`+
+  list.map(it=>card(it,"--c3")).join("");},
+ fraude(){const F=D.fraude,tab=window._ft??0,A=F.assurance;
+  const tabs=["Le faux contrat","Les faux comptes","Ils écrivent comme lui","Seul ou à plusieurs ?"];
+  let h=head("fraude")+`<div class="chips" style="--k:var(--c4)">${tabs.map((t,i)=>`<button class="chip ${tab==i?"on":""}" onclick="_ft=${i};route()">${t}</button>`).join("")}</div>`;
+  if(tab==0)h+=`<div class="two"><div class="box" style="--k:var(--c4)"><h3 style="margin-top:0">Le faux contrat d'assurance « Crédit Agricole »</h3><ul>${A.points.map(p=>`<li style="margin:0 0 8px">${esc(p)}</li>`).join("")}</ul><p class="muted">${esc(A.note)}</p>${thumbs([A.pdf])}</div>
+   <div class="box" style="text-align:center">${thumbs([A.img])}<p class="muted">Cliquer pour agrandir</p></div></div>`;
+  if(tab==1)h+=`<p class="lead">« Evan » le trader, les apporteurs « Lia », « torx_e », « lt2_500 », le compte de sa « mère » : des comptes inventés pour rassurer, puis pour annoncer sa mort.</p>`+F.comptes.map(i=>card(i,"--c4")).join("");
+  if(tab==2)h+=`<p class="lead">Un indice, pas une preuve à lui seul : les mêmes fautes rares, sous son nom et dans les comptes censés être d'autres personnes.</p>`+
+   F.ecriture.map(t=>`<div class="tic box"><h4>${esc(t.tic)}<span class="r ${t.r==="rare"?"rare":""}">${esc(t.r)}</span></h4><div class="exs">${t.ex.map(x=>`<div class="ex ${/^sébastien/i.test(x.c)?"seb":""}"><b>${esc(x.c)}</b> <span class="muted">${esc(x.d)}</span><div class="qt">${esc(x.q)}</div>${thumbs(x.i)}</div>`).join("")}</div></div>`).join("");
+  if(tab==3)h+=`<div class="two"><div class="box"><h3 style="margin-top:0">Indices d'une autre personne</h3>${F.seul.pour.map(x=>`<p>${esc(x.t)}</p>${thumbs(x.i)}`).join("")}</div>
+   <div class="box"><h3 style="margin-top:0">Indices d'une seule main</h3>${F.seul.contre.map(x=>`<p>${esc(x.t)}</p>${thumbs(x.i)}`).join("")}</div></div>
+   <div class="box"><p><b>Conclusion :</b> ${esc(F.seul.conclusion)}</p><p><b>Ce que l'avocat peut demander :</b> ${esc(F.seul.demande)}</p></div>`;
+  return h;},
+ refus(){const R=D.refus;return head("refus")+(R.encart?`<div class="box" style="border-color:var(--c5)"><b style="color:var(--c5)">« Je n'ai plus accès » ne tient pas.</b><p class="muted" style="margin-bottom:0">${esc(R.encart)}</p>${thumbs(R.encart_i)}</div>`:"")+
+  R.items.map(x=>`<div class="card" style="--k:var(--c5)"><div class="top"><span class="date">${esc(x.d)}</span></div><div><b>Demande :</b> ${esc(x.dem)}</div><div class="why"><b>Sa réponse :</b> ${esc(x.rep)}</div>${thumbs(x.i)}</div>`).join("");},
+ depenses(){const P=D.depenses;return head("depenses")+P.items.map(x=>`<div class="card" style="--k:var(--c6)"><div class="top"><span class="date">${esc(x.d)}</span></div><div style="font-size:18px;font-weight:700">${esc(x.t)}</div>${x.avant?`<div class="why">Juste avant, il a reçu : ${esc(x.avant)}</div>`:""}${x.q?`<div class="qt">${esc(x.q)}</div>`:""}${thumbs(x.i)}</div>`).join("")+
+  (P.temoignage?`<div class="box"><b style="color:var(--c6)">Ce qu'il m'a dit au téléphone</b><p style="margin-bottom:0">${esc(P.temoignage)}</p></div>`:"");},
+ main(){const P=D.main;return head("main")+(P.temoignage?`<div class="box"><b style="color:var(--c7)">Camille</b><p style="margin-bottom:0">${esc(P.temoignage)}</p></div>`:"")+P.items.map(i=>card(i,"--c7")).join("");},
+ post(){const P=D.post;return head("post")+`<div class="box" style="border-color:var(--c8)"><b>Pièces nouvelles.</b> Ces échanges datent d'après la plainte du 10/01/2024. Ni les enquêteurs ni le tribunal ne les ont : pour s'en servir, l'avocat doit les verser aux débats et les communiquer à la défense avant l'audience.</div>`+
+  (P.items.length?P.items.map(i=>card(i,"--c8")).join(""):(P.texte?`<p>${esc(P.texte)}</p>`:`<p class="muted">Captures en cours d'ajout.</p>`));},
+ fichiers(){const sub=decodeURIComponent((location.hash.split("/")[2]||""));
+  if(sub!==""){const f=D.fichiers[+sub];return `<div class="vh"><span class="ic">📁</span><h2>${esc(f.nom)}</h2></div><p class="lead">${esc(f.part)} · ${f.ids.length} fichiers · <a href="#/fichiers">← tous les dossiers</a></p>${thumbs(f.ids,true)}`;}
+  const parts=[...new Set(D.fichiers.map(f=>f.part))];
+  return head("fichiers")+`<p class="lead">Toutes les pièces remises à la gendarmerie le 10/01/2024, et celles d'après. Cliquer sur un fichier pour le voir ou le télécharger.</p>`+
+   parts.map(p=>`<h3 class="part">${esc(p)}</h3><div class="folders">${D.fichiers.map((f,i)=>f.part===p?`<button class="folder" onclick="location.hash='#/fichiers/${i}'"><span class="ic">${f.nom==="Documents"?"📄":/contrat/i.test(f.nom)?"✍️":/virement/i.test(f.nom)?"💸":"💬"}</span><span>${esc(f.nom)}<small>${f.ids.length} fichiers</small></span></button>`:"").join("")}</div>`).join("");},
+};
+function route(){const k=(location.hash.split("/")[1]||"");close();
+ if(!k||!V[k]){home();window.scrollTo(0,0);return;}
+ $("#home").hidden=false;$("#v").innerHTML=V[k]();hydrate($("#v"));
+ document.querySelectorAll(".card,.pay").forEach((c,i)=>c.style.animationDelay=Math.min(i,12)*30+"ms");
+ if(!window._keep)window.scrollTo(0,0);window._keep=false;}
+$("#home").onclick=()=>{location.hash="";};
+["_mt","_mf","_ft"].forEach(n=>{const o=window[n];});
+const _r=route;route=function(){_r();};
+document.addEventListener("click",e=>{if(e.target.closest(".chip"))window._keep=true;},true);
+</script></body></html>
