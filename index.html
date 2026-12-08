@@ -190,13 +190,13 @@ document.addEventListener("keydown",e=>{if(!$("#lb").classList.contains("on"))re
 
 /* --------- rendu --------- */
 const T=()=>[
- {k:"savait",ic:"⏱️",c:"--c1",n:D.savait.length,t:"Il savait",s:"L'argent était perdu. Il a continué à encaisser."},
  {k:"paiements",ic:"💸",c:"--c2",n:D.paiements.items.length,t:"Paiements",s:"Chaque versement : preuve, confirmation, contrat."},
  {k:"mensonges",ic:"🎭",c:"--c3",n:D.mensonges.reduce((a,t)=>a+t.items.length,0),t:"Mensonges",s:"Chacun avec sa capture d'écran."},
  {k:"fraude",ic:"🧾",c:"--c4",n:"",w:"FAUX",t:"Fraude",s:"Un faux contrat bancaire et des faux comptes, jusqu'à sa fausse mort."},
  {k:"refus",ic:"🔒",c:"--c5",n:D.refus.items.length,t:"Il refuse de montrer ses comptes",s:"Aucune preuve qu'il a perdu l'argent."},
  {k:"depenses",ic:"🏝️",c:"--c6",n:D.depenses.items.length,t:"Ses dépenses",s:"Voyage, voiture, sorties… pendant qu'il encaissait."},
  {k:"main",ic:"🤝",c:"--c7",n:D.main.items.length,t:"La main tendue",s:"« S'il y a un souci, dis-le-moi. » Réponse : tout va bien."},
+ {k:"savait",ic:"⏱️",c:"--c1",n:D.savait.length,t:"Il savait",s:"Les dates où il savait l'argent perdu… et encaissait encore."},
  {k:"post",ic:"📌",c:"--c8",n:D.post.items.length||"",w:"À venir",t:"Après la plainte",s:"Les échanges de 2024-2025.",b:"Pas au dossier pénal"},
 ];
 function home(){const nb=D.fichiers.reduce((a,f)=>a+f.ids.length,0);
