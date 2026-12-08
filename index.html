@@ -37,6 +37,15 @@ opacity:0;animation:pop .5s forwards}
 .tile .t{font-size:19px;font-weight:700}.tile .s{color:var(--mut);font-size:14px}
 .tile .badge{position:absolute;top:16px;right:16px;background:var(--k);color:#111;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.chronobtn{width:100%;display:flex;align-items:center;gap:16px;margin:0 0 16px;padding:22px 24px;border-radius:22px;border:1px solid #3a3a4a;color:var(--txt);text-align:left;
+background:linear-gradient(100deg,rgba(51,214,255,.16),rgba(255,138,61,.16) 45%,rgba(255,90,78,.16) 70%,rgba(155,123,255,.18));transition:transform .2s,border-color .2s;animation:pop .5s forwards;opacity:0}
+.chronobtn:hover{transform:translateY(-3px);border-color:var(--c1)}.chronobtn .ic{font-size:34px}.chronobtn b{font-size:21px;display:block}.chronobtn span{color:#c9c9d4;font-size:14px}
+.chronobtn .go{margin-left:auto;font-weight:700;color:var(--txt);font-size:15px;white-space:nowrap}
+.chrono{position:relative;padding-left:30px;margin-top:10px}
+.chrono:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(var(--c5),var(--c1) 40%,var(--c3) 70%,var(--c4) 88%,var(--c2))}
+.ch{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 12px;animation:pop .4s forwards;opacity:0}
+.ch:before{content:"";position:absolute;left:-28px;top:18px;width:16px;height:16px;border-radius:50%;background:var(--k);box-shadow:0 0 0 4px var(--bg)}
+.chd{font-weight:800;color:var(--k);font-size:16px;margin-bottom:4px}.cht{line-height:1.55}.cht ul{margin:6px 0;padding-left:20px}.cht b{color:#fff}
 .allfiles{margin-top:18px;width:100%;display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,#1b1b24,#15151c);border:1px dashed #4a4a5c;border-radius:22px;padding:22px;color:var(--txt);text-align:left;transition:border-color .2s}
 .allfiles:hover{border-color:var(--c2)}.allfiles .ic{font-size:34px}.allfiles b{font-size:19px;display:block}.allfiles span{color:var(--mut);font-size:14px}
 /* vues */
@@ -140,10 +149,10 @@ async function dec(url){const r=await fetch(url);if(!r.ok)throw new Error("absen
  return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},KEY,b.slice(12));}
 async function blob(id,suf,mime){const k=id+suf;if(cache.has(k))return cache.get(k);
  const p=dec("m/"+id+"."+suf).then(buf=>URL.createObjectURL(new Blob([buf],{type:mime||"application/octet-stream"})));cache.set(k,p);return p;}
-async function start(key){KEY=key;D=JSON.parse(new TextDecoder().decode(await dec("d.bin?v=bf98db3968")));
+async function start(key){KEY=key;D=JSON.parse(new TextDecoder().decode(await dec("d.bin?v=8309759e7c")));
  $("#login").remove();$("#app").hidden=false;window.addEventListener("hashchange",route);route();}
 $("#f").addEventListener("submit",async e=>{e.preventDefault();$("#err").textContent="Vérification…";
- try{const k=await derive($("#pw").value);KEY=k;await dec("d.bin?v=bf98db3968");
+ try{const k=await derive($("#pw").value);KEY=k;await dec("d.bin?v=8309759e7c");
   sessionStorage.setItem("k",btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey("raw",k)))));start(k);}
  catch(x){$("#err").textContent="Mot de passe incorrect.";}});
 (async()=>{const s=sessionStorage.getItem("k");if(!s)return;try{const k=await crypto.subtle.importKey("raw",Uint8Array.from(atob(s),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]);await start(k);}catch(e){sessionStorage.removeItem("k");}})();
@@ -193,11 +202,12 @@ const T=()=>[
 function home(){const nb=D.fichiers.reduce((a,f)=>a+f.ids.length,0);
  $("#home").hidden=true;
  $("#v").innerHTML=`<div class="hero"><h1>Jugement du 14 décembre 2026</h1><p>Tribunal correctionnel d'Angers · 8 h 45 — cliquez sur une case pour voir les preuves.</p></div>
+ <button class="chronobtn" onclick="location.hash='#/chrono'"><span class="ic">📅</span><div><b>La chronologie</b><span>De la rencontre en novembre 2021 au jugement du 14 décembre 2026, en ${D.chrono.length} étapes.</span></div><span class="go">Voir →</span></button>
  <div class="tiles">${T().map((x,i)=>`<button class="tile" style="--k:var(${x.c});animation-delay:${i*60}ms" onclick="location.hash='#/${x.k}'">
  ${x.b?`<span class="badge">${x.b}</span>`:""}<span class="ic">${x.ic}</span>${x.n!==""?`<span class="n" data-n="${x.n}">0</span>`:`<span class="n">${x.w||""}</span>`}<span class="t">${x.t}</span><span class="s">${x.s}</span></button>`).join("")}</div>
  <button class="allfiles" onclick="location.hash='#/fichiers'"><span class="ic">📁</span><div><b>Tous les fichiers</b><span>${nb} pièces : captures, contrats, preuves de versement, vidéos, audio. Tout est consultable et téléchargeable.</span></div></button>`;
  document.querySelectorAll(".n[data-n]").forEach(el=>{const N=+el.dataset.n;let t0=null;const f=ts=>{t0??=ts;const p=Math.min(1,(ts-t0)/700);el.textContent=Math.round(N*p*(2-p));if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);});}
-function head(k){const x=T().find(t=>t.k===k)||{ic:"📁",t:"Tous les fichiers",c:"--c8"};
+function head(k){const x=T().find(t=>t.k===k)||(k==="chrono"?{ic:"📅",t:"La chronologie"}:{ic:"📁",t:"Tous les fichiers",c:"--c8"});
  return `<div class="vh"><span class="ic">${x.ic}</span><h2>${x.t}</h2></div>`;}
 function card(it,k,th){if(it.m)return `<div class="card lie" style="--k:var(${k})"><div class="top">${it.d?`<span class="date">${esc(it.d)}</span>`:""}${it.f==3?'<span class="star">★ décisif</span>':""}${th?`<span class="who">${esc(th)}</span>`:""}${it.qui&&!/^sébastien$/i.test(it.qui)?`<span class="who">· ${esc(it.qui)}</span>`:""}</div>
  <div class="lm"><span class="lab">${k==="--c7"?"Il répond":"Il affirme"}</span>${esc(it.m)}</div><div class="lv"><span class="lab">${k==="--c7"?"En réalité":"La vérité"}</span>${esc(it.v)}</div>
@@ -206,6 +216,8 @@ function card(it,k,th){if(it.m)return `<div class="card lie" style="--k:var(${k}
  ${it.q?`<div class="qt">${esc(it.q)}</div>`:""}${it.t?`<div>${esc(it.t)}</div>`:""}${it.p?`<div class="why">${esc(it.p)}</div>`:""}${thumbs(it.i)}</div>`;}
 
 const V={
+ chrono(){const col=d=>/2026/.test(d)?"--c2":/2024|2025/.test(d)?"--c4":/déc|12\/2023|Nouvel/i.test(d)?"--c3":/2023/.test(d)?"--c1":"--c5";
+  return head("chrono")+`<div class="chrono">`+D.chrono.map((x,i)=>`<div class="ch" style="--k:var(${col(x.d)});animation-delay:${Math.min(i,14)*45}ms"><div class="chd">${esc(x.d)}</div><div class="cht">${x.h}</div></div>`).join("")+`</div>`;},
  savait(){return head("savait")+`<p class="lead">Ce qu'il dira : « J'ai perdu l'argent et j'ai voulu me refaire. » Ce que montrent les dates :</p><div class="tl">`+
   D.savait.map(x=>card({d:x.d,t:x.t,i:x.i},"--c1")).join("")+`</div>`;},
  paiements(){const P=D.paiements;return head("paiements")+`<p class="tot">Total documenté : <b>${esc(P.total)}</b> ${P.total_eur?"· "+esc(P.total_eur):""}</p>`+
