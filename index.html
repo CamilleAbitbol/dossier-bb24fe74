@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>Dossier confidentiel</title>
+<title>Dossier confidentiel</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9A%96%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#0b0b0f;--card:#15151c;--card2:#1c1c25;--line:#2a2a36;--txt:#f1f1f4;--mut:#9a9aab;
 --c1:#ff8a3d;--c2:#c6f432;--c3:#ff5a4e;--c4:#9b7bff;--c5:#33d6ff;--c6:#ffd23f;--c7:#3ddc97;--c8:#e8e8ee}
@@ -60,7 +60,7 @@ background:linear-gradient(100deg,rgba(51,214,255,.16),rgba(255,138,61,.16) 45%,
 .pbloc .ic{font-size:26px}.pbloc .num{font-size:30px;color:var(--k);line-height:1.1}
 .pbloc .tt{font-weight:700;font-size:17px}.pbloc .ss{color:var(--mut);font-size:14px}
 .pbloc .go{margin-top:auto;padding-top:8px;font-size:13px;font-weight:700;color:var(--k)}
-.wides{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+.wides{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 @media(max-width:760px){.wides{grid-template-columns:1fr}}
 .wide{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 24px;min-height:98px;color:var(--txt);transition:transform .25s,border-color .25s,box-shadow .25s;opacity:0;animation:pop .5s forwards}
 .wide:before{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:36px;background:var(--k);opacity:.12;transform:rotate(18deg);transition:transform .4s}
@@ -174,16 +174,16 @@ const SEL=Uint8Array.from(atob("/k7hBL/XGq9E+RLgU9Jhag=="),c=>c.charCodeAt(0)),I
 let KEY=null,D=null;const cache=new Map();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-async function derive(pw){const b=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+async function derive(pw){const b=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw.normalize("NFC")),"PBKDF2",false,["deriveKey"]);
  return crypto.subtle.deriveKey({name:"PBKDF2",salt:SEL,iterations:ITER,hash:"SHA-256"},b,{name:"AES-GCM",length:256},true,["decrypt"]);}
 async function dec(url){const r=await fetch(url);if(!r.ok)throw new Error("absent");const b=new Uint8Array(await r.arrayBuffer());
  return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},KEY,b.slice(12));}
 async function blob(id,suf,mime){const k=id+suf;if(cache.has(k))return cache.get(k);
  const p=dec("m/"+id+"."+suf).then(buf=>URL.createObjectURL(new Blob([buf],{type:mime||"application/octet-stream"})));cache.set(k,p);return p;}
-async function start(key){KEY=key;D=JSON.parse(new TextDecoder().decode(await dec("d.bin?v=bbd5817542")));
+async function start(key){KEY=key;D=JSON.parse(new TextDecoder().decode(await dec("d.bin?v=fc962e7a02")));
  $("#login").remove();$("#app").hidden=false;window.addEventListener("hashchange",route);route();}
 $("#f").addEventListener("submit",async e=>{e.preventDefault();$("#err").textContent="Vérification…";
- try{const k=await derive($("#pw").value);KEY=k;await dec("d.bin?v=bbd5817542");
+ try{const k=await derive($("#pw").value);KEY=k;await dec("d.bin?v=fc962e7a02");
   sessionStorage.setItem("k",btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey("raw",k)))));start(k);}
  catch(x){$("#err").textContent="Mot de passe incorrect.";}});
 (async()=>{const s=sessionStorage.getItem("k");if(!s)return;try{const k=await crypto.subtle.importKey("raw",Uint8Array.from(atob(s),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]);await start(k);}catch(e){sessionStorage.removeItem("k");}})();
