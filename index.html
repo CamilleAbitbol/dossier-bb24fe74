@@ -81,7 +81,9 @@ opacity:0;animation:pop .5s forwards}
 .pay .body{display:none;padding:0 18px 18px}.pay.open .body{display:block}
 .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .three h4{margin:6px 0;color:#b5d99a;font-size:14px;text-transform:uppercase;letter-spacing:.5px}
-.tot{font-size:18px;margin:0 0 16px}.tot b{color:var(--txt)}
+.tot{font-size:18px;margin:0 0 16px}
+.grp{font-size:20px;margin:22px 0 12px;color:var(--c3)}.grp span{font-size:13px;color:var(--mut);font-weight:400;margin-left:8px}.grp.done{color:#b5d99a}
+.sep{height:1px;background:var(--line);margin:34px 0 10px}.pay.old{opacity:.8}.tot b{color:var(--txt)}
 /* timeline */
 .tl{position:relative;padding-left:26px}.tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--c1),var(--c3))}
 .tl .card{border-left-width:1px;position:relative}.tl .card:before{content:"";position:absolute;left:-25px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--k);box-shadow:0 0 0 4px var(--bg)}
@@ -207,12 +209,14 @@ const V={
  savait(){return head("savait")+`<p class="lead">Ce qu'il dira : « J'ai perdu l'argent et j'ai voulu me refaire. » Ce que montrent les dates :</p><div class="tl">`+
   D.savait.map(x=>card({d:x.d,t:x.t,i:x.i},"--c1")).join("")+`</div>`;},
  paiements(){const P=D.paiements;return head("paiements")+`<p class="tot">Total documenté : <b>${esc(P.total)}</b> ${P.total_eur?"· "+esc(P.total_eur):""}</p>`+
-  P.items.map((v,i)=>`<div class="pay" style="animation-delay:${i*25}ms"><button onclick="this.parentElement.classList.toggle('open')"><span class="date">${esc(v.d)}</span><span class="amt">${esc(v.m)}</span>${v.e?`<span class="eur">${esc(v.e)}</span>`:""}<span class="muted">${esc(v.pour)}</span>
+  ["en_cours","termine"].map(st=>{const L=P.items.filter(v=>(v.st||"en_cours")===st);if(!L.length)return"";
+  return (st==="en_cours"?`<h3 class="grp">⚠️ Contrats jamais finalisés <span>jamais remboursés · ${L.length} versements</span></h3>`:`<div class="sep"></div><h3 class="grp done">✔ Contrats terminés / clôturés <span>avant la plainte · ${L.length} versements</span></h3>`)+
+  L.map((v,i)=>`<div class="pay ${st==="termine"?"old":""}" style="animation-delay:${i*25}ms"><button onclick="this.parentElement.classList.toggle('open')"><span class="date">${esc(v.d)}</span><span class="amt">${esc(v.m)}</span>${v.e?`<span class="eur">${esc(v.e)}</span>`:""}<span class="muted">${esc(v.pour)}</span>
   <span class="pills"><span class="pill ${v.preuve.length?"ok":""}">preuve</span><span class="pill ${v.conf?"ok":""}">confirmation</span><span class="pill ${v.contrats.length?"ok":""}">contrat</span></span></button>
   <div class="body"><p class="muted">${esc(v.moyen)}</p><div class="three"><div><h4>1 · Preuve</h4>${v.preuve.length?thumbs(v.preuve):'<p class="muted">—</p>'}</div>
   <div><h4>2 · Il confirme</h4>${v.conf?`<div class="qt">${esc(v.conf.q)}</div><p class="muted">${esc(v.conf.d||"")} ${esc(v.conf.h||"")}</p>${thumbs(v.conf.i)}`:'<p class="muted">—</p>'}</div>
   <div><h4>3 · Contrat</h4>${v.contrats.length?v.contrats.map(c=>`<p><b>${esc(c.p)}</b> · ${esc(c.m)} le ${esc(c.d)}<br><span class="muted">promis : ${esc(c.promis)}</span></p>${thumbs(c.i)}`).join(""):'<p class="muted">—</p>'}</div></div>
-  </div></div>`).join("")+
+  </div></div>`).join("");}).join("")+
   P.remarques.map(r=>`<div class="box muted">${esc(r)}</div>`).join("");},
  mensonges(sel){const th=D.mensonges;let cur=window._mt??-1,fort=window._mf??true;
   const all=(cur<0?th.flatMap(t=>t.items.map(i=>({...i,_t:t.titre}))):th[cur].items.map(i=>({...i,_t:th[cur].titre}))).sort((a,b)=>(a.s||"").localeCompare(b.s||""));let list=fort?all.filter(i=>i.f==3):all;if(!list.length)list=all;
