@@ -52,7 +52,14 @@ opacity:0;animation:pop .5s forwards}
 .date{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:2px 9px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 .who{color:var(--mut);font-size:13px}.star{color:var(--c6);font-size:13px}
 .qt{font-size:17px;margin:4px 0}.qt:before{content:"« "}.qt:after{content:" »"}
-.why{color:#c9c9d4;margin:4px 0}.why:before{content:"→ ";color:var(--k)}
+.why{color:#c9c9d4;margin:4px 0}
+.lm,.lv{display:flex;gap:12px;align-items:baseline;margin:6px 0;font-size:17px;line-height:1.4}
+.lm{font-weight:700}.lv{color:#d7d7e0}
+.lab{flex:0 0 92px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;padding:3px 0;color:var(--k)}
+.lv .lab{color:#7fd6a4}
+.card details{margin-top:6px}.card summary{cursor:pointer;color:var(--mut);font-size:13px}
+.card details[open] summary{margin-bottom:4px}
+@media (max-width:600px){.lm,.lv{flex-direction:column;gap:0}.lab{flex:none}}.why:before{content:"→ ";color:var(--k)}
 .muted{color:var(--mut);font-size:14px}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .th{width:74px;height:120px;border-radius:9px;border:1px solid var(--line);background:#101016 center/cover no-repeat;cursor:zoom-in;position:relative;transition:transform .15s,border-color .15s;padding:0}
@@ -190,7 +197,10 @@ function home(){const nb=D.fichiers.reduce((a,f)=>a+f.ids.length,0);
  document.querySelectorAll(".n[data-n]").forEach(el=>{const N=+el.dataset.n;let t0=null;const f=ts=>{t0??=ts;const p=Math.min(1,(ts-t0)/700);el.textContent=Math.round(N*p*(2-p));if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);});}
 function head(k){const x=T().find(t=>t.k===k)||{ic:"📁",t:"Tous les fichiers",c:"--c8"};
  return `<div class="vh"><span class="ic">${x.ic}</span><h2>${x.t}</h2></div>`;}
-function card(it,k){return `<div class="card" style="--k:var(${k})"><div class="top">${it.d?`<span class="date">${esc(it.d)}</span>`:""}${it.f==3?'<span class="star">★ décisif</span>':""}${it.qui?`<span class="who">${esc(it.qui)}</span>`:""}</div>
+function card(it,k,th){if(it.m)return `<div class="card lie" style="--k:var(${k})"><div class="top">${it.d?`<span class="date">${esc(it.d)}</span>`:""}${it.f==3?'<span class="star">★ décisif</span>':""}${th?`<span class="who">${esc(th)}</span>`:""}${it.qui&&!/^sébastien$/i.test(it.qui)?`<span class="who">· ${esc(it.qui)}</span>`:""}</div>
+ <div class="lm"><span class="lab">${k==="--c7"?"Il répond":"Il affirme"}</span>${esc(it.m)}</div><div class="lv"><span class="lab">${k==="--c7"?"En réalité":"La vérité"}</span>${esc(it.v)}</div>
+ <details><summary>Voir ses mots exacts et la capture</summary>${it.q?`<div class="qt">${esc(it.q)}</div>`:""}${it.p?`<div class="why">${esc(it.p)}</div>`:""}</details>${thumbs(it.i)}</div>`;
+ return `<div class="card" style="--k:var(${k})"><div class="top">${it.d?`<span class="date">${esc(it.d)}</span>`:""}${it.f==3?'<span class="star">★ décisif</span>':""}${it.qui?`<span class="who">${esc(it.qui)}</span>`:""}</div>
  ${it.q?`<div class="qt">${esc(it.q)}</div>`:""}${it.t?`<div>${esc(it.t)}</div>`:""}${it.p?`<div class="why">${esc(it.p)}</div>`:""}${thumbs(it.i)}</div>`;}
 
 const V={
@@ -205,10 +215,10 @@ const V={
   </div></div>`).join("")+
   P.remarques.map(r=>`<div class="box muted">${esc(r)}</div>`).join("");},
  mensonges(sel){const th=D.mensonges;let cur=window._mt??-1,fort=window._mf??true;
-  const all=cur<0?th.flatMap(t=>t.items):th[cur].items;let list=fort?all.filter(i=>i.f==3):all;if(!list.length)list=all;
+  const all=(cur<0?th.flatMap(t=>t.items.map(i=>({...i,_t:t.titre}))):th[cur].items.map(i=>({...i,_t:th[cur].titre}))).sort((a,b)=>(a.s||"").localeCompare(b.s||""));let list=fort?all.filter(i=>i.f==3):all;if(!list.length)list=all;
   return head("mensonges")+`<div class="chips" style="--k:var(--c3)"><button class="chip ${fort?"on":""}" onclick="_mf=!${fort};route()">★ Les plus forts</button><button class="chip ${!fort?"on":""}" onclick="_mf=false;route()">Tout voir</button></div>
   <div class="chips" style="--k:var(--c3)"><button class="chip ${cur<0?"on":""}" onclick="_mt=-1;route()">Tous les thèmes</button>${th.map((t,i)=>`<button class="chip ${cur==i?"on":""}" onclick="_mt=${i};route()">${esc(t.titre)}<small>${t.items.length}</small></button>`).join("")}</div>`+
-  list.map(it=>card(it,"--c3")).join("");},
+  `<p class="muted">${list.length} mensonges, du plus ancien au plus récent.</p>`+list.map(it=>card(it,"--c3",cur<0?it._t:"")).join("");},
  fraude(){const F=D.fraude,tab=window._ft??0,A=F.assurance;
   const tabs=["Le faux contrat","Les faux comptes","Ils écrivent comme lui","Seul ou à plusieurs ?"];
   let h=head("fraude")+`<div class="chips" style="--k:var(--c4)">${tabs.map((t,i)=>`<button class="chip ${tab==i?"on":""}" onclick="_ft=${i};route()">${t}</button>`).join("")}</div>`;
