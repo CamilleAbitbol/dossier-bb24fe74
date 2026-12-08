@@ -266,10 +266,9 @@ const V={
   <div><h4>3 · Contrat</h4>${v.contrats.length?v.contrats.map(c=>`<p><b>${esc(c.p)}</b> · ${esc(c.m)} le ${esc(c.d)}<br><span class="muted">promis : ${esc(c.promis)}</span></p>${thumbs(c.i)}`).join(""):'<p class="muted">—</p>'}</div></div>
   </div></div>`).join("");}).join("")+
   P.remarques.map(r=>`<div class="box muted">${esc(r)}</div>`).join("");},
- mensonges(sel){const th=D.mensonges;let cur=window._mt??-1,fort=window._mf??true;
-  const all=(cur<0?th.flatMap(t=>t.items.map(i=>({...i,_t:t.titre}))):th[cur].items.map(i=>({...i,_t:th[cur].titre}))).sort((a,b)=>(a.s||"").localeCompare(b.s||""));let list=fort?all.filter(i=>i.f==3):all;if(!list.length)list=all;
-  return head("mensonges")+`<div class="chips" style="--k:var(--c3)"><button class="chip ${fort?"on":""}" onclick="_mf=!${fort};route()">★ Les plus forts</button><button class="chip ${!fort?"on":""}" onclick="_mf=false;route()">Tout voir</button></div>
-  <div class="chips" style="--k:var(--c3)"><button class="chip ${cur<0?"on":""}" onclick="_mt=-1;route()">Tous les thèmes</button>${th.map((t,i)=>`<button class="chip ${cur==i?"on":""}" onclick="_mt=${i};route()">${esc(t.titre)}<small>${t.items.length}</small></button>`).join("")}</div>`+
+ mensonges(sel){const th=D.mensonges;let cur=window._mt??-1;
+  const all=(cur<0?th.flatMap(t=>t.items.map(i=>({...i,_t:t.titre}))):th[cur].items.map(i=>({...i,_t:th[cur].titre}))).sort((a,b)=>(a.s||"").localeCompare(b.s||""));const list=all.map(i=>({...i,f:0}));
+  return head("mensonges")+`<div class="chips" style="--k:var(--c3)"><button class="chip ${cur<0?"on":""}" onclick="_mt=-1;route()">Tout voir</button>${th.map((t,i)=>`<button class="chip ${cur==i?"on":""}" onclick="_mt=${i};route()">${esc(t.titre)}<small>${t.items.length}</small></button>`).join("")}</div>`+
   `<p class="muted">${list.length} mensonges, du plus ancien au plus récent.</p>`+list.map(it=>card(it,"--c3",cur<0?it._t:"")).join("");},
  fraude(){const F=D.fraude,tab=window._ft??0,A=F.assurance;
   const tabs=["Le faux contrat","Les faux comptes","Ils écrivent comme lui","Seul ou à plusieurs ?"];
