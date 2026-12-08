@@ -183,7 +183,7 @@ const T=()=>[
 ];
 function home(){const nb=D.fichiers.reduce((a,f)=>a+f.ids.length,0);
  $("#home").hidden=true;
- $("#v").innerHTML=`<div class="hero"><h1>Il savait.<br><span>Il a continué.</span></h1><p>Les preuves, une par une. Cliquez sur une case.</p></div>
+ $("#v").innerHTML=`<div class="hero"><h1>Jugement du 14 décembre 2026</h1><p>Affaire Sébastien Davy · Tribunal correctionnel d'Angers · 8 h 45 — cliquez sur une case pour voir les preuves.</p></div>
  <div class="tiles">${T().map((x,i)=>`<button class="tile" style="--k:var(${x.c});animation-delay:${i*60}ms" onclick="location.hash='#/${x.k}'">
  ${x.b?`<span class="badge">${x.b}</span>`:""}<span class="ic">${x.ic}</span>${x.n!==""?`<span class="n" data-n="${x.n}">0</span>`:`<span class="n">${x.w||""}</span>`}<span class="t">${x.t}</span><span class="s">${x.s}</span></button>`).join("")}</div>
  <button class="allfiles" onclick="location.hash='#/fichiers'"><span class="ic">📁</span><div><b>Tous les fichiers</b><span>${nb} pièces : captures, contrats, preuves de versement, vidéos, audio. Tout est consultable et téléchargeable.</span></div></button>`;
