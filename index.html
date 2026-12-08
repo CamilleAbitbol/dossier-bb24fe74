@@ -252,12 +252,16 @@ const V={
  depenses(){const P=D.depenses;return head("depenses")+P.items.map(x=>`<div class="card" style="--k:var(--c6)"><div class="top"><span class="date">${esc(x.d)}</span></div><div style="font-size:18px;font-weight:700">${esc(x.t)}</div>${x.avant?`<div class="why">Juste avant, il a reçu : ${esc(x.avant)}</div>`:""}${x.q?`<div class="qt">${esc(x.q)}</div>`:""}${thumbs(x.i)}</div>`).join("")+
   (P.temoignage?`<div class="box"><b style="color:var(--c6)">Ce qu'il m'a dit au téléphone</b><p style="margin-bottom:0">${esc(P.temoignage)}</p></div>`:"");},
  main(){const P=D.main;return head("main")+(P.temoignage?`<div class="box"><b style="color:var(--c7)">Camille</b><p style="margin-bottom:0">${esc(P.temoignage)}</p></div>`:"")+P.items.map(i=>card(i,"--c7")).join("");},
- post(){const P=D.post;return head("post")+`<div class="box" style="border-color:var(--c8)"><b>Pièces nouvelles.</b> Ces échanges datent d'après la plainte du 10/01/2024. Ni les enquêteurs ni le tribunal ne les ont.</div>`+
+ post(){const P=D.post,tab=window._pt??0;
+  const T=[["💶 Ce qu'il a versé","--c6"],["↪️ Ce que Camille a reversé","--c7"],["🗣 Ses mensonges et promesses","--c8"]];
+  let h=head("post")+`<div class="box" style="border-color:var(--c8)"><b>Pièces nouvelles.</b> Ces échanges datent d'après la plainte du 10/01/2024. Ni les enquêteurs ni le tribunal ne les ont.</div>`+
   (P.resume?`<p class="lead" style="color:#d7d7e0">${esc(P.resume)}</p>`:"")+
   (P.arret?`<div class="card" style="--k:var(--c3)"><div class="top"><span class="date">${esc(P.arret.date)}</span><span class="star">★ décisif</span></div><div class="lm"><span class="lab">Il arrête</span>${esc(P.arret.citation)}</div>${P.arret.contexte?`<div class="why">${esc(P.arret.contexte)}</div>`:""}</div>`:"")+
-  (P.remb&&P.remb.length?`<h3 class="grp" style="color:var(--c6)">💶 Ce qu'il a versé après la plainte</h3>`+P.remb.map(r=>`<div class="card" style="--k:var(--c6)"><div class="top"><span class="date">${esc(r.d)}</span></div><div style="font-weight:700">${esc(r.m)}</div><div class="why">${esc(r.a)}</div>${thumbs(r.i)}</div>`).join(""):"")+
-  (P.rev&&P.rev.length?`<h3 class="grp" style="color:var(--c7)">↪️ Ce que Camille a reversé à ses clients</h3>`+(P.bilan?`<div class="box" style="border-color:var(--c7)">${esc(P.bilan)}</div>`:"")+P.rev.map(r=>`<div class="card" style="--k:var(--c7)"><div class="top"><span class="date">${esc(r.d)}</span><span class="who">${esc(r.qui)}</span></div><div style="font-weight:700">${esc(r.m)}</div>${r.n?`<div class="why">${esc(r.n)}</div>`:""}${thumbs(r.i)}</div>`).join(""):"")+
-  (P.items.length?`<h3 class="grp" style="color:var(--c8)">🗣 Ses mensonges et promesses après la plainte</h3>`+P.items.map(i=>card(i,"--c8")).join(""):`<p class="muted">Captures en cours d'ajout.</p>`);},
+  `<div class="chips" style="margin-top:22px">${T.map((t,i)=>`<button class="chip ${tab==i?"on":""}" style="--k:var(${t[1]})" onclick="_pt=${i};route()">${t[0]}</button>`).join("")}</div>`;
+  if(tab==0)h+=(P.remb||[]).map(r=>`<div class="card" style="--k:var(--c6)"><div class="top"><span class="date">${esc(r.d)}</span></div><div style="font-weight:700">${esc(r.m)}</div><div class="why">${esc(r.a)}</div>${thumbs(r.i)}</div>`).join("");
+  if(tab==1)h+=(P.bilan?`<div class="box" style="border-color:var(--c7)">${esc(P.bilan)}</div>`:"")+(P.rev||[]).map(r=>`<div class="card" style="--k:var(--c7)"><div class="top"><span class="date">${esc(r.d)}</span><span class="who">${esc(r.qui)}</span></div><div style="font-weight:700">${esc(r.m)}</div>${r.n?`<div class="why">${esc(r.n)}</div>`:""}${thumbs(r.i)}</div>`).join("");
+  if(tab==2)h+=P.items.length?P.items.map(i=>card(i,"--c8")).join(""):`<p class="muted">Captures en cours d'ajout.</p>`;
+  return h;},
  fichiers(){const sub=decodeURIComponent((location.hash.split("/")[2]||""));
   if(sub!==""){const f=D.fichiers[+sub];return `<div class="vh"><span class="ic">📁</span><h2>${esc(f.nom)}</h2></div><p class="lead">${esc(f.part)} · ${f.ids.length} fichiers · <a href="#/fichiers">← tous les dossiers</a></p>${thumbs(f.ids,true)}`;}
   const parts=[...new Set(D.fichiers.map(f=>f.part))];
