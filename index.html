@@ -52,6 +52,14 @@ background:linear-gradient(100deg,rgba(51,214,255,.16),rgba(255,138,61,.16) 45%,
 .vh{display:flex;align-items:center;gap:14px;margin:4px 0 6px}.vh .ic{font-size:34px}
 .vh h2{margin:0;font-size:clamp(24px,3.4vw,34px);letter-spacing:-.5px}
 .lead{color:var(--mut);margin:0 0 22px}
+.pblocs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 22px}
+@media(max-width:760px){.pblocs{grid-template-columns:1fr}}
+.pbloc{text-align:left;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--k);border-radius:16px;padding:20px;color:var(--txt);cursor:pointer;transition:transform .15s,background .15s}
+.pbloc:hover{transform:translateY(-2px);background:#1d1d24}
+.pbloc.on{background:color-mix(in srgb,var(--k) 14%,var(--card));border-color:var(--k)}
+.pbloc .ic{font-size:26px}.pbloc .num{font-size:30px;color:var(--k);line-height:1.1}
+.pbloc .tt{font-weight:700;font-size:17px}.pbloc .ss{color:var(--mut);font-size:14px}
+.pbloc .go{margin-top:auto;padding-top:8px;font-size:13px;font-weight:700;color:var(--k)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .chip{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 14px;font-size:14px}
 .chip.on{background:var(--k,var(--c2));border-color:var(--k,var(--c2));color:#111;font-weight:700}
@@ -252,12 +260,14 @@ const V={
  depenses(){const P=D.depenses;return head("depenses")+P.items.map(x=>`<div class="card" style="--k:var(--c6)"><div class="top"><span class="date">${esc(x.d)}</span></div><div style="font-size:18px;font-weight:700">${esc(x.t)}</div>${x.avant?`<div class="why">Juste avant, il a reçu : ${esc(x.avant)}</div>`:""}${x.q?`<div class="qt">${esc(x.q)}</div>`:""}${thumbs(x.i)}</div>`).join("")+
   (P.temoignage?`<div class="box"><b style="color:var(--c6)">Ce qu'il m'a dit au téléphone</b><p style="margin-bottom:0">${esc(P.temoignage)}</p></div>`:"");},
  main(){const P=D.main;return head("main")+(P.temoignage?`<div class="box"><b style="color:var(--c7)">Camille</b><p style="margin-bottom:0">${esc(P.temoignage)}</p></div>`:"")+P.items.map(i=>card(i,"--c7")).join("");},
- post(){const P=D.post,tab=window._pt??0;
-  const T=[["💶 Ce qu'il a versé","--c6"],["↪️ Ce que Camille a reversé","--c7"],["🗣 Ses mensonges et promesses","--c8"]];
+ post(){const P=D.post,tab=window._pt??-1;
+  const T=[["💶","Ce qu'il a versé","--c6",(P.remb||[]).length+" versements","Ce que Sébastien a envoyé à Camille après la plainte."],
+   ["↪️","Ce que Camille a reversé","--c7","6 638 €","Ce qu'elle a transmis à ses clients, preuves à l'appui."],
+   ["🗣","Ses mensonges et promesses",'--c8',P.items.length+" captures","Promesses datées, excuses, faux justificatifs."]];
   let h=head("post")+`<div class="box" style="border-color:var(--c8)"><b>Pièces nouvelles.</b> Ces échanges datent d'après la plainte du 10/01/2024. Ni les enquêteurs ni le tribunal ne les ont.</div>`+
   (P.resume?`<p class="lead" style="color:#d7d7e0">${esc(P.resume)}</p>`:"")+
   (P.arret?`<div class="card" style="--k:var(--c3)"><div class="top"><span class="date">${esc(P.arret.date)}</span><span class="star">★ décisif</span></div><div class="lm"><span class="lab">Il arrête</span>${esc(P.arret.citation)}</div>${P.arret.contexte?`<div class="why">${esc(P.arret.contexte)}</div>`:""}</div>`:"")+
-  `<div class="chips" style="margin-top:22px">${T.map((t,i)=>`<button class="chip ${tab==i?"on":""}" style="--k:var(${t[1]})" onclick="_pt=${i};route()">${t[0]}</button>`).join("")}</div>`;
+  `<div class="pblocs">${T.map((t,i)=>`<button class="pbloc ${tab==i?"on":""}" style="--k:var(${t[2]})" onclick="_pt=(_pt===${i}?-1:${i});route()"><span class="ic">${t[0]}</span><b class="num">${esc(t[3])}</b><span class="tt">${esc(t[1])}</span><span class="ss">${esc(t[4])}</span><span class="go">${tab==i?"Fermer ▲":"Voir le détail ▼"}</span></button>`).join("")}</div>`;
   if(tab==0)h+=(P.remb||[]).map(r=>`<div class="card" style="--k:var(--c6)"><div class="top"><span class="date">${esc(r.d)}</span></div><div style="font-weight:700">${esc(r.m)}</div><div class="why">${esc(r.a)}</div>${thumbs(r.i)}</div>`).join("");
   if(tab==1)h+=(P.bilan?`<div class="box" style="border-color:var(--c7)">${esc(P.bilan)}</div>`:"")+(P.rev||[]).map(r=>`<div class="card" style="--k:var(--c7)"><div class="top"><span class="date">${esc(r.d)}</span><span class="who">${esc(r.qui)}</span></div><div style="font-weight:700">${esc(r.m)}</div>${r.n?`<div class="why">${esc(r.n)}</div>`:""}${thumbs(r.i)}</div>`).join("");
   if(tab==2)h+=P.items.length?P.items.map(i=>card(i,"--c8")).join(""):`<p class="muted">Captures en cours d'ajout.</p>`;
@@ -274,5 +284,5 @@ function route(){const k=(location.hash.split("/")[1]||"");close();
  document.querySelectorAll(".card,.pay").forEach((c,i)=>c.style.animationDelay=Math.min(i,12)*30+"ms");
  if(!window._keep)window.scrollTo(0,0);window._keep=false;}
 $("#home").onclick=()=>{location.hash="";};
-document.addEventListener("click",e=>{if(e.target.closest(".chip"))window._keep=true;},true);
+document.addEventListener("click",e=>{if(e.target.closest(".chip,.pbloc"))window._keep=true;},true);
 </script></body></html>
