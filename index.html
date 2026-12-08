@@ -61,6 +61,7 @@ opacity:0;animation:pop .5s forwards}
 .th.doc span{font-size:10.5px;color:var(--mut);padding:0 6px;word-break:break-all;line-height:1.25;margin-top:4px}
 .th.vid:after{content:"▶";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;text-shadow:0 2px 8px #000}
 .grid .th{width:120px;height:200px}
+.th.big{width:100%;max-width:380px;height:520px;background-size:contain;background-color:#fff}
 .box{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 16px}
 .box b.k{color:var(--k)}
 /* paiements */
@@ -212,7 +213,7 @@ const V={
   const tabs=["Le faux contrat","Les faux comptes","Ils écrivent comme lui","Seul ou à plusieurs ?"];
   let h=head("fraude")+`<div class="chips" style="--k:var(--c4)">${tabs.map((t,i)=>`<button class="chip ${tab==i?"on":""}" onclick="_ft=${i};route()">${t}</button>`).join("")}</div>`;
   if(tab==0)h+=`<div class="two"><div class="box" style="--k:var(--c4)"><h3 style="margin-top:0">Le faux contrat d'assurance « Crédit Agricole »</h3><ul>${A.points.map(p=>`<li style="margin:0 0 8px">${esc(p)}</li>`).join("")}</ul><p class="muted">${esc(A.note)}</p>${thumbs([A.pdf])}</div>
-   <div class="box" style="text-align:center">${thumbs([A.img])}<p class="muted">Cliquer pour agrandir</p></div></div>`;
+   <div class="box" style="text-align:center">${thumbs([A.img]).replace('class="th"','class="th big"').replace('class="thumbs ','class="thumbs" style="justify-content:center" data-x="')}<p class="muted">Cliquer pour agrandir</p></div></div>`;
   if(tab==1)h+=`<p class="lead">« Evan » le trader, les apporteurs « Lia », « torx_e », « lt2_500 », le compte de sa « mère » : des comptes inventés pour rassurer, puis pour annoncer sa mort.</p>`+F.comptes.map(i=>card(i,"--c4")).join("");
   if(tab==2)h+=`<p class="lead">Un indice, pas une preuve à lui seul : les mêmes fautes rares, sous son nom et dans les comptes censés être d'autres personnes.</p>`+
    F.ecriture.map(t=>`<div class="tic box"><h4>${esc(t.tic)}<span class="r ${t.r==="rare"?"rare":""}">${esc(t.r)}</span></h4><div class="exs">${t.ex.map(x=>`<div class="ex ${/^sébastien/i.test(x.c)?"seb":""}"><b>${esc(x.c)}</b> <span class="muted">${esc(x.d)}</span><div class="qt">${esc(x.q)}</div>${thumbs(x.i)}</div>`).join("")}</div></div>`).join("");
