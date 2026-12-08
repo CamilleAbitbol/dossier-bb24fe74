@@ -149,10 +149,10 @@ async function dec(url){const r=await fetch(url);if(!r.ok)throw new Error("absen
  return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},KEY,b.slice(12));}
 async function blob(id,suf,mime){const k=id+suf;if(cache.has(k))return cache.get(k);
  const p=dec("m/"+id+"."+suf).then(buf=>URL.createObjectURL(new Blob([buf],{type:mime||"application/octet-stream"})));cache.set(k,p);return p;}
-async function start(key){KEY=key;D=JSON.parse(new TextDecoder().decode(await dec("d.bin?v=5836948632")));
+async function start(key){KEY=key;D=JSON.parse(new TextDecoder().decode(await dec("d.bin?v=8bb9f95f6c")));
  $("#login").remove();$("#app").hidden=false;window.addEventListener("hashchange",route);route();}
 $("#f").addEventListener("submit",async e=>{e.preventDefault();$("#err").textContent="Vérification…";
- try{const k=await derive($("#pw").value);KEY=k;await dec("d.bin?v=5836948632");
+ try{const k=await derive($("#pw").value);KEY=k;await dec("d.bin?v=8bb9f95f6c");
   sessionStorage.setItem("k",btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey("raw",k)))));start(k);}
  catch(x){$("#err").textContent="Mot de passe incorrect.";}});
 (async()=>{const s=sessionStorage.getItem("k");if(!s)return;try{const k=await crypto.subtle.importKey("raw",Uint8Array.from(atob(s),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]);await start(k);}catch(e){sessionStorage.removeItem("k");}})();
@@ -163,7 +163,7 @@ const io=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)
 function thumbs(ids,grid){if(!ids||!ids.length)return"";const g="g"+Math.random().toString(36).slice(2);
  return `<div class="thumbs ${grid?"grid":""}" data-g="${g}">`+ids.map((id,i)=>{const m=D.meta[id]||{};
   if(m.t==="img")return `<button class="th" data-id="${id}" data-i="${i}" title="${esc(m.n)}"></button>`;
-  const ic={pdf:"📄",video:"🎬",audio:"🎧"}[m.t]||"📎";
+  const ic={pdf:"📄",video:"🎬",audio:"🎧",txt:"💬"}[m.t]||"📎";
   return `<button class="th doc ${m.t==="video"?"":""}" data-id="${id}" data-i="${i}">${ic}<span>${esc(m.n)}</span></button>`;}).join("")+`</div>`;}
 function hydrate(root){root.querySelectorAll(".th[data-id]").forEach(t=>{if(D.meta[t.dataset.id]?.t==="img")io.observe(t);});}
 
@@ -175,10 +175,10 @@ async function open(ids,i){LB={ids,i};$("#lb").classList.add("on");show();}
 async function show(){const id=LB.ids[LB.i],m=D.meta[id]||{},st=$("#lbs");
  $("#lbcap").textContent=(m.d?m.d.replace(/^\d-[^/]*\/?/,"")+" / ":"")+m.n+(LB.ids.length>1?`   (${LB.i+1}/${LB.ids.length})`:"");
  st.innerHTML='<span class="load">Déchiffrement…</span>';
- const mime={img:"image/jpeg",pdf:"application/pdf",video:m.mime,audio:m.mime}[m.t];
+ const mime={img:"image/jpeg",pdf:"application/pdf",video:m.mime,audio:m.mime,txt:m.mime}[m.t];
  try{const u=await blob(id,"f",mime);if(LB.ids[LB.i]!==id)return;
   const dl=$("#lbdl");dl.href=u;dl.download=m.t==="img"?m.n.replace(/\.(png|jpe?g)$/i,"")+".jpg":m.t==="video"?m.n.replace(/\.mov$/i,".mp4"):m.n;
-  st.innerHTML=m.t==="img"?`<img src="${u}">`:m.t==="video"?`<video src="${u}" controls autoplay playsinline></video>`:m.t==="audio"?`<audio src="${u}" controls autoplay></audio>`:
+  st.innerHTML=m.t==="img"?`<img src="${u}">`:m.t==="video"?`<video src="${u}" controls autoplay playsinline></video>`:m.t==="audio"?`<audio src="${u}" controls autoplay></audio>`:m.t==="txt"?`<iframe src="${u}" style="width:min(900px,100%);height:100%;background:#fff;border:0;border-radius:6px"></iframe>`:
    `<div style="text-align:center"><div style="font-size:60px">📄</div><p>${esc(m.n)}</p><a class="back" href="${u}" target="_blank">Ouvrir le PDF</a></div>`;
  }catch(x){st.innerHTML='<span class="load">Fichier indisponible.</span>';}
  st.insertAdjacentHTML("beforeend",LB.ids.length>1?'<button class="nav prev">‹</button><button class="nav next">›</button>':"");}
@@ -253,7 +253,10 @@ const V={
   (P.temoignage?`<div class="box"><b style="color:var(--c6)">Ce qu'il m'a dit au téléphone</b><p style="margin-bottom:0">${esc(P.temoignage)}</p></div>`:"");},
  main(){const P=D.main;return head("main")+(P.temoignage?`<div class="box"><b style="color:var(--c7)">Camille</b><p style="margin-bottom:0">${esc(P.temoignage)}</p></div>`:"")+P.items.map(i=>card(i,"--c7")).join("");},
  post(){const P=D.post;return head("post")+`<div class="box" style="border-color:var(--c8)"><b>Pièces nouvelles.</b> Ces échanges datent d'après la plainte du 10/01/2024. Ni les enquêteurs ni le tribunal ne les ont : pour s'en servir, l'avocat doit les verser aux débats et les communiquer à la défense avant l'audience.</div>`+
-  (P.items.length?P.items.map(i=>card(i,"--c8")).join(""):(P.texte?`<p>${esc(P.texte)}</p>`:`<p class="muted">Captures en cours d'ajout.</p>`));},
+  (P.resume?`<p class="lead" style="color:#d7d7e0">${esc(P.resume)}</p>`:"")+
+  (P.arret?`<div class="card" style="--k:var(--c3)"><div class="top"><span class="date">${esc(P.arret.date)}</span><span class="star">★ décisif</span></div><div class="lm"><span class="lab">Il arrête</span>${esc(P.arret.citation)}</div>${P.arret.contexte?`<div class="why">${esc(P.arret.contexte)}</div>`:""}</div>`:"")+
+  (P.remb&&P.remb.length?`<h3 class="grp" style="color:var(--c6)">💶 Ce qu'il a versé après la plainte</h3>`+P.remb.map(r=>`<div class="card" style="--k:var(--c6)"><div class="top"><span class="date">${esc(r.d)}</span></div><div style="font-weight:700">${esc(r.m)}</div><div class="why">${esc(r.a)}</div>${thumbs(r.i)}</div>`).join(""):"")+
+  (P.items.length?`<h3 class="grp" style="color:var(--c8)">🗣 Ses mensonges et promesses après la plainte</h3>`+P.items.map(i=>card(i,"--c8")).join(""):`<p class="muted">Captures en cours d'ajout.</p>`);},
  fichiers(){const sub=decodeURIComponent((location.hash.split("/")[2]||""));
   if(sub!==""){const f=D.fichiers[+sub];return `<div class="vh"><span class="ic">📁</span><h2>${esc(f.nom)}</h2></div><p class="lead">${esc(f.part)} · ${f.ids.length} fichiers · <a href="#/fichiers">← tous les dossiers</a></p>${thumbs(f.ids,true)}`;}
   const parts=[...new Set(D.fichiers.map(f=>f.part))];
